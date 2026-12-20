@@ -1,0 +1,21 @@
+# --- Plugins ---
+
+autoload -Uz compinit
+compinit
+
+source /opt/homebrew/share/antidote/antidote.zsh
+antidote load
+ZSH_HIGHLIGHT_STYLES[arg0]='fg=white,bold'
+
+# --- Prompt ---
+
+eval "$(starship init zsh)"
+eval "$(direnv hook zsh)"
+
+# --- Aliases ---
+
+alias bc="bc -lq"
+alias cat="bat --style=plain,numbers --paging=always"
+alias ls="eza -a --group-directories-first --icons=auto --color=auto"
+alias ll="eza -lahgF --group-directories-first --icons=auto --color=auto --time-style=long-iso --git"
+alias watch="viddy"

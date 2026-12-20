@@ -1,0 +1,106 @@
+# --- Identity ---
+
+[user]
+	name = Jan Zak
+	email = zj@zakjan.cz
+
+# --- Core & UI ---
+
+[core]
+	editor = vim
+	pager = delta
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+
+# --- Viewing: diff & log ---
+
+[diff]
+	tool = meld
+	algorithm = patience
+[delta]
+	navigate = true
+	line-numbers = true
+[interactive]
+	diffFilter = delta --color-only
+[log]
+	follow = true
+
+# --- Remote sync: fetch → pull → push ---
+
+[fetch]
+	prune = true
+[pull]
+	rebase = true
+[push]
+	default = current
+	autoSetupRemote = true
+
+# --- Integrating: merge → rebase ---
+
+[merge]
+	ff = false
+	conflictstyle = zdiff3
+[rerere]
+	enabled = true
+[rebase]
+	autosquash = true
+[sequence]
+	editor = rebase-editor
+
+# --- Aliases ---
+
+[alias]
+	# status & history
+	s = status -sb
+	l = log --all --graph --format='%C(yellow)%h%Creset%C(auto)%d%Creset %s %C(green)(%an, %ar)%Creset'
+	# staging & committing
+	a = add
+	aa = add -A
+	cm = commit
+	cmm = commit -m
+	cma = commit --amend
+	# branches
+	b = branch
+	co = checkout
+	# remote & integrating
+	f = fetch -p
+	m = merge
+	rb = rebase
+	rbi = rebase -i
+	rbc = rebase --continue
+	rba = rebase --abort
+	cp = cherry-pick
+	# undoing
+	r = reset
+	rs = reset --soft
+	rh = reset --hard
+	# stash
+	st = stash
+	sts = stash push -m
+	stp = stash pop
+	std = stash drop
+	# scripts
+	standup = "!git l --after=$(date -v -${1:-1}d +%Y-%m-%d) --author=\"$(git config user.email)\" #"
+	oldest-ancestor = !zsh -c 'diff -u <(git rev-list --first-parent \"${1:-master}\") <(git rev-list --first-parent \"${2:-HEAD}\") | sed -ne \"s/^ //p\" | head -1' -
+
+# --- Credentials ---
+
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# --- Per-directory overrides (keep last so they win) ---
+
+[includeIf "gitdir:~/code/ibm/"]
+	path = .gitconfig-ibm
+[includeIf "gitdir:~/code/ibm-misc/"]
+	path = .gitconfig-ibm
+[includeIf "gitdir:~/code/manta/"]
+	path = .gitconfig-ibm
+[includeIf "gitdir:~/code/manta-misc/"]
+	path = .gitconfig-ibm
