@@ -2,7 +2,11 @@
 
 [user]
 	name = Jan Zak
+{{- if eq .machine "personal" }}
 	email = zj@zakjan.cz
+{{- else if eq .machine "work" }}
+	email = jan.zak@ibm.com
+{{- end }}
 
 # --- Core & UI ---
 
@@ -90,17 +94,20 @@
 [credential "https://github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+{{- if eq .machine "work" }}
+[credential "https://github.ibm.com"]
+        helper =
+        helper = !/opt/homebrew/bin/gh auth git-credential
 
-# --- Per-directory overrides (keep last so they win) ---
+# --- Block Secrets ---
 
-[includeIf "gitdir:~/code/ibm/"]
-	path = .gitconfig-ibm
-[includeIf "gitdir:~/code/ibm-misc/"]
-	path = .gitconfig-ibm
-[includeIf "gitdir:~/code/manta/"]
-	path = .gitconfig-ibm
-[includeIf "gitdir:~/code/manta-misc/"]
-	path = .gitconfig-ibm
+[hook "ciso-vr"]
+	event = pre-commit
+	command = [ -f /opt/vault-radar/.uninstall-receipt ] && [ ! -e /opt/vault-radar/.installed-state ] && exit 0 || [ ! -d /opt/vault-radar/./hooks.d ] && exit 0 || [ ! -r /opt/vault-radar/./hooks.d/confighook/pre-commit ] && echo 'Block Secrets could not run its pre-commit check: its managed entry is missing, so the command was let through. The next MDM converge repairs it. Reference: VR-404' >&2 || [ ! -r /opt/vault-radar/./hooks.d/confighook/pre-commit ] && exit 0 || exec sh /opt/vault-radar/./hooks.d/confighook/pre-commit
+[hook "ciso-vr-prepush"]
+	event = pre-push
+	command = [ -f /opt/vault-radar/.uninstall-receipt ] && [ ! -e /opt/vault-radar/.installed-state ] && exit 0 || [ ! -d /opt/vault-radar/./hooks.d ] && exit 0 || [ ! -r /opt/vault-radar/./hooks.d/confighook/pre-push ] && echo 'Block Secrets could not run its pre-push check: its managed entry is missing, so the command was let through. The next MDM converge repairs it. Reference: VR-404' >&2 || [ ! -r /opt/vault-radar/./hooks.d/confighook/pre-push ] && exit 0 || exec sh /opt/vault-radar/./hooks.d/confighook/pre-push
+[hook "ciso-vr-postcommit"]
+	command = [ -f /opt/vault-radar/.uninstall-receipt ] || [ ! -f /opt/vault-radar/./hooks.d/confighook/post-commit ] && exit 0 || exec sh /opt/vault-radar/./hooks.d/confighook/post-commit
+	event = post-commit
+{{- end }}
