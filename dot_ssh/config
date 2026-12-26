@@ -1,13 +1,4 @@
 Include /Users/zakjan/.colima/ssh_config
 
-Host disk
-    HostName 192.168.1.23
-    Port 45022
-    User zakjan
-
-Host macmini
-    HostName 192.168.1.25
-    User zakjan
-
 Host *
     IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
