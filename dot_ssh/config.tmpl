@@ -1,8 +1,13 @@
 Include /Users/zakjan/.colima/ssh_config
 {{- if eq .machine "personal" }}
 
+Host disk
+    HostName disk.tail65141d.ts.net
+    User zakjan
+
 Host macmini
     HostName macmini.tail65141d.ts.net
+    User zakjan
 {{- end }}
 
 Host *
